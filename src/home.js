@@ -1,16 +1,18 @@
 /* The words on the home page. Every fact here is on Wesley's résumé or on an
  * official page; anything a team made says so. */
 export const HERO = {
+  role: 'Software engineer in Brisbane.',
   line: 'I build games you play with your whole body.',
-  dare: 'Start with a finger.',
-  role: 'Software engineer in Brisbane',
-  facts: ['AI Solution Architect at NUAXION', 'Master of IT student at UQ', 'Open to graduate and junior roles'],
+  open: 'Open to graduate and junior roles',
+  facts: ['AI Solution Architect at NUAXION', 'Master of IT student at UQ'],
+  link: { label: 'See my work', href: '#/work' },
 }
 
 export const VEILCORE = {
   name: 'Veilcore',
+  label: 'My main work, at NUAXION',
   title: 'Your body is the controller.',
-  text: 'Five browser games you play with your hands and body, and a 3D owl you can talk to, through Azure OpenAI. It is my main work, at\u00a0NUAXION.',
+  text: 'Five browser games you play with your hands and body, and a 3D owl you can talk to, through Azure\u00a0OpenAI.',
   facts: [
     ['2nd Place, Best Exhibition', 'UQ Reality Labs Exhibition\u00a02026, with the NUAXION\u00a0team'],
     ['Speaker, with a live demo', 'Global AI Nights with .NET Bootcamp, held at Microsoft Brisbane, Nov 2026'],
@@ -22,7 +24,7 @@ export const FORMOSA = {
   name: 'Formosa Bauhaus',
   title: 'Walk into a shop that isn’t there.',
   text: 'A 3D clothing store with a fitting room. Six of us built it: I\u00a0made the store, the interface and two of its characters.',
-  award: { label: 'Winner, Smart Tech Award, UQ Illuminate 2026', href: 'https://illuminate.uqcloud.net/winners' },
+  award: { what: 'Winner, Smart Tech Award', where: 'UQ Illuminate 2026', href: 'https://illuminate.uqcloud.net/winners' },
   link: { label: 'See inside', href: '#/work/formosa-bauhaus' },
 }
 
@@ -45,5 +47,6 @@ export const WHY = {
 }
 
 export const HI = {
-  text: 'I’m looking for a graduate or junior software engineering role. If you’re hiring, or just curious, write to me.',
+  line: 'I’m looking for a graduate or junior software engineering role.',
+  ask: 'If you’re hiring, or just curious, write to me.',
 }

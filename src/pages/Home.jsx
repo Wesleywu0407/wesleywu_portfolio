@@ -14,12 +14,14 @@ const ON_STAGE = ['veilcore', 'formosa-bauhaus', 'club-velvet', 'corox']
 const SCENES = ['Wesley Wu', VEILCORE.name, FORMOSA.name, VELVET.name, COROX.name]
 const MORE = PROJECTS.filter((p) => !ON_STAGE.includes(p.slug))
 
-function Go({ link }) {
-  return link.out ? <Out className="go" href={link.href}>{link.label}</Out> : <a className="go" href={link.href}>{link.label}</a>
+// `main` is the one solid button of a scene; every other link is underlined.
+function Go({ link, main }) {
+  const look = main ? 'go main' : 'go'
+  return link.out ? <Out className={look} href={link.href}>{link.label}</Out> : <a className={look} href={link.href}>{link.label}</a>
 }
 
 // Colours for the plain page shown when there is no WebGL.
-const tone = (key) => ({ '--bg': TONES[key].bg, '--fg': TONES[key].ink })
+const tone = (key) => ({ '--bg': TONES[key].bg, '--fg': TONES[key].ink, '--on': TONES[key].ink === '#ffffff' ? '#0d0d0f' : '#fff' })
 
 export default function Home() {
   const art = useMemo(
@@ -35,11 +37,11 @@ export default function Home() {
 
   return (
     <div className={`home${flat ? ' flat' : ''}`} ref={root}>
+      <Bar onHome={() => goTo(0)} />
       <div className="soft" aria-hidden="true" />
 
       <div className="walk">
         <div className="pin">
-          <Bar home />
           <nav className="dots" aria-label="On this page">
             {SCENES.map((name, i) => (
               <button type="button" key={name} onClick={() => goTo(i)} title={name}>
@@ -51,25 +53,31 @@ export default function Home() {
             <p className="plain" aria-hidden="true">Wesley Wu</p>
             <h1 className="sr-only" id="t-name">Wesley Wu</h1>
             <p className="head loud">
-              {HERO.line} <span>{HERO.dare}</span>
+              {HERO.role} <span className="faint">{HERO.line}</span>
             </p>
-            <ul className="small">
-              <li><strong>{HERO.role}</strong></li>
-              {HERO.facts.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
+            <div className="small">
+              <ul>
+                <li><strong>{HERO.open}</strong></li>
+                {HERO.facts.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+              <Go link={HERO.link} main />
+            </div>
           </section>
 
           <section className="words words--veilcore" data-scene="veilcore" style={tone('veilcore')} aria-labelledby="t-veilcore">
             <p className="plain" aria-hidden="true">{VEILCORE.name}</p>
-            <h2 className="head loud" id="t-veilcore">
-              <span className="sr-only">{VEILCORE.name}. </span>
-              {VEILCORE.title}
-            </h2>
+            <div className="head">
+              <p className="named">{VEILCORE.label}</p>
+              <h2 className="loud" id="t-veilcore">
+                <span className="sr-only">{VEILCORE.name}. </span>
+                {VEILCORE.title}
+              </h2>
+            </div>
             <div className="told">
               <p>{VEILCORE.text}</p>
-              <Go link={VEILCORE.link} />
+              <Go link={VEILCORE.link} main />
             </div>
             <ul className="proof">
               {VEILCORE.facts.map(([what, where]) => (
@@ -89,10 +97,11 @@ export default function Home() {
             </div>
             <div className="told">
               <p>{FORMOSA.text}</p>
-              <p>
-                <Out href={FORMOSA.award.href}>{FORMOSA.award.label}</Out>
+              <p className="won">
+                <strong><Out href={FORMOSA.award.href}>{FORMOSA.award.what}</Out></strong>
+                <span>{FORMOSA.award.where}</span>
               </p>
-              <Go link={FORMOSA.link} />
+              <Go link={FORMOSA.link} main />
             </div>
           </section>
 
@@ -104,7 +113,7 @@ export default function Home() {
             </div>
             <div className="told">
               <p>{VELVET.text}</p>
-              <Go link={VELVET.link} />
+              <Go link={VELVET.link} main />
             </div>
             <video
               className="round-source"
@@ -127,7 +136,7 @@ export default function Home() {
             <div className="told">
               <p>{COROX.text}</p>
               <p className="pair">
-                <Go link={COROX.link} />
+                <Go link={COROX.link} main />
                 {!flat && (
                   <button type="button" className="go" onClick={toggleFilm} aria-pressed={held}>
                     {held ? 'Play the clip' : 'Pause the clip'}
@@ -158,7 +167,7 @@ export default function Home() {
         <section className="why" aria-label="How I work">
           <p className="loud">{WHY.line}</p>
           <p className="pair">
-            <Go link={{ label: 'See my experience', href: '#/experience' }} />
+            <Go link={{ label: 'See my experience', href: '#/experience' }} main />
             <Go link={{ label: 'See all my work', href: '#/work' }} />
           </p>
         </section>
@@ -167,7 +176,9 @@ export default function Home() {
       <section className="hi" id="contact" aria-labelledby="t-hi">
         <div className="words words--hi" data-scene="hi" style={tone('hi')}>
           <h2 className="sr-only" id="t-hi">Say hi</h2>
-          <p className="head loud">{HI.text}</p>
+          <p className="head loud">
+            {HI.line} <span className="faint">{HI.ask}</span>
+          </p>
           <div className="told">
             <Mail address={EMAIL} />
             <p className="pair">

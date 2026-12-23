@@ -178,7 +178,7 @@ export default function useSoftHome(art) {
 
     // ---- fingers ---------------------------------------------------------
     hand = fingers(stage, {
-      over: (target) => el.dataset.over === 'soft' && !(target instanceof Element && target.closest('.paper')),
+      over: (target) => el.dataset.over === 'soft' && !(target instanceof Element && target.closest('.paper, .bar')),
       origin: () => [0, shift],
       // Club Velvet's own rule: hold a phone and the crowd sneaks, let go and
       // it freezes.

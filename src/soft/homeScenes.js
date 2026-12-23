@@ -41,7 +41,8 @@ export function plan(W, H, tall = {}) {
   const m = margin(W)
   const g = gutter(W)
   const avail = W - 2 * m
-  const top = m + (H < 560 ? 34 : clamp(H * 0.055, 42, 60)) // the first line under the top bar
+  // the first line under the menu, which is --lift from the top and --bar high
+  const top = clamp(W * 0.0154, 10, 26) + clamp(H * 0.064, 42, 62) + clamp(H * 0.03, 10, 30)
   const air = clamp(H * 0.062, 24, 68) // between an object and its words
   const p = { W, H, m, g, top, mode, text: {} }
   // the twelve columns, and the first one that starts at x or after it

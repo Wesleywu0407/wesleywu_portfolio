@@ -1,4 +1,5 @@
 import Band from '../components/Band.jsx'
+import Lead from '../components/Lead.jsx'
 import Out from '../components/Out.jsx'
 import { PROJECTS } from '../data.js'
 import knit from '../knit.js'
@@ -50,7 +51,6 @@ export default function ProjectPage({ slug }) {
   const facts = [
     ['My part', p.part],
     ['Made with', p.made],
-    ['Recognition', p.won && (p.wonUrl ? <Out href={p.wonUrl}>{p.won}</Out> : p.won)],
     ['Year', p.year],
   ].filter(([, v]) => v)
 
@@ -58,10 +58,16 @@ export default function ProjectPage({ slug }) {
     <article>
       <Band title={p.title} breaks={ways(p)} tone={TONE[slug]} here="Work" />
       <div className="sheet" style={{ '--bg': TONE[slug].bg, '--fg': TONE[slug].ink }}>
-        <p className="lead">{knit(p.lead)}</p>
+        <Lead>{p.lead}</Lead>
+        {p.won && (
+          <p className="won medal">
+            <strong>{p.wonUrl ? <Out href={p.wonUrl}>{p.won[0]}</Out> : p.won[0]}</strong>
+            <span>{knit(p.won[1])}</span>
+          </p>
+        )}
         {(p.liveUrl || p.sourceUrl) && (
           <p className="pair">
-            {p.liveUrl && <Out className="go" href={p.liveUrl}>{p.liveLabel ?? 'Open the site'}</Out>}
+            {p.liveUrl && <Out className="go main" href={p.liveUrl}>{p.liveLabel ?? 'Open the site'}</Out>}
             {p.sourceUrl && <Out className="go" href={p.sourceUrl}>Read the code</Out>}
           </p>
         )}
@@ -122,7 +128,7 @@ export default function ProjectPage({ slug }) {
 
         <nav className="after" aria-label="More projects">
           <a className="go" href="#/work">See all my work</a>
-          <a className="go" href={`#/work/${next.slug}`}>Next: {next.title}</a>
+          <a className="go main" href={`#/work/${next.slug}`}>Next: {next.title}</a>
         </nav>
       </div>
     </article>

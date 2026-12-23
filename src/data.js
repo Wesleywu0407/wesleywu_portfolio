@@ -13,7 +13,8 @@ export const PROFILE = { name: 'Wesley Wu', role: 'software engineer' }
 /* Every project has a page at #/work/<slug>.
  *   line        one or two sentences for the lists
  *   lead        the opening of its page
- *   part, made, year, won   the facts under it
+ *   won         an award: what, and where; `prize` is how the lists say it
+ *   part, made, year        the facts under it
  *   steps       a short "how it works", drawn as a line of stages
  *   hard        the hard part, in a paragraph
  *   pointsTitle, points     what he did, or what it does
@@ -28,7 +29,8 @@ export const PROJECTS = [
     lead: 'Veilcore is a set of five live browser games you play with your hands and body. There is no headset, no controller and nothing to install. I develop it at NUAXION.',
     part: 'AI Solution Architect (Software Engineering)',
     made: 'JavaScript, Three.js, Azure OpenAI',
-    won: '2nd Place, Best\u00a0Exhibition, UQ\u00a0Reality\u00a0Labs Exhibition\u00a02026, with the NUAXION\u00a0team',
+    won: ['2nd Place, Best Exhibition', 'UQ Reality Labs Exhibition\u00a02026, with the NUAXION\u00a0team'],
+    prize: '2nd Place with the NUAXION team',
     steps: [
       ['You move or talk', 'That is the whole controller.'],
       ['The browser follows you', 'Tracking runs on your own device.'],
@@ -48,10 +50,11 @@ export const PROJECTS = [
     title: 'Formosa Bauhaus',
     line: 'A 3D clothing store you can walk through, with a fitting room. Built by a team of six.',
     year: '2026',
-    lead: 'A 3D online clothing store with a virtual fitting room, built by a team of six. It won the Smart Tech Award at UQ Illuminate 2026.',
+    lead: 'A 3D online clothing store with a virtual fitting room, built by a team of six.',
     part: 'Store environment, UI/UX and two 3D characters',
     made: 'React, TypeScript, Three.js, Blender',
-    won: 'Winner, Smart Tech\u00a0Award, UQ\u00a0Illuminate\u00a02026',
+    won: ['Winner, Smart Tech Award', 'UQ Illuminate 2026'],
+    prize: 'Winner, Smart Tech Award',
     wonUrl: 'https://illuminate.uqcloud.net/winners',
     pointsTitle: 'What I did',
     points: [

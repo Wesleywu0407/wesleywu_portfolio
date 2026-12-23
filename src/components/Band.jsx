@@ -43,7 +43,7 @@ export default function Band({ title, breaks, tone, here }) {
     const size = () => stage.size(canvas.clientWidth, canvas.clientHeight)
     const look = () => stage.play(!document.hidden && canvas.getBoundingClientRect().bottom > 0)
     const hand = fingers(stage, {
-      over: (t) => t instanceof Element && Boolean(t.closest('.band')),
+      over: (t) => t instanceof Element && Boolean(t.closest('.band')) && !t.closest('.bar'),
       origin: () => {
         const r = canvas.getBoundingClientRect()
         return [r.left, r.top]

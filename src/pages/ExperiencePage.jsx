@@ -36,8 +36,8 @@ export default function ExperiencePage() {
       <Band title="Experience" breaks={BREAKS} tone={TONE.experience} here="Experience" />
       <div className="sheet">
         <p className="lead">
-          Wesley (Mingjuan) Wu, software engineer in Brisbane. I am looking for a graduate or junior software engineering
-          role.
+          I am looking for a graduate or junior software engineering role.{' '}
+          <span className="own">Wesley (Mingjuan) Wu, software engineer in Brisbane.</span>
         </p>
         {[
           ['Work', <Entries items={EXPERIENCE} />],
@@ -62,7 +62,7 @@ export default function ExperiencePage() {
         ))}
         <nav className="after" aria-label="Keep going">
           <a className="go" href="#/work">See all my work</a>
-          <a className="go" href="#contact">Write to me</a>
+          <a className="go main" href="#contact">Write to me</a>
         </nav>
       </div>
     </>

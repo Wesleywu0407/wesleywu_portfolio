@@ -20,7 +20,7 @@ export default function Mail({ address }) {
 
   return (
     <p className="mail">
-      <a href={`mailto:${address}`}>{address}</a>
+      <a className="go main" href={`mailto:${address}`}>{address}</a>
       <button type="button" className="go" onClick={copy}>
         <span aria-live="polite">{said || 'Copy the address'}</span>
       </button>

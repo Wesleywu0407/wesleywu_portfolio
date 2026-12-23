@@ -12,7 +12,10 @@ export default function Rows({ projects }) {
           <li key={p.slug}>
             <a href={`#/work/${p.slug}`} style={{ '--bg': tone.bg, '--fg': tone.ink }}>
               <strong>{p.title}</strong>
-              <span className="what">{knit(p.line)}</span>
+              <span className="what">
+                {knit(p.line)}
+                {p.prize && <b className="prize">{p.prize}</b>}
+              </span>
               <span className="year">{p.year}</span>
             </a>
           </li>

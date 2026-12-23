@@ -15,6 +15,10 @@
   --g: clamp(16px, 2.4vw, 40px);
   --four: repeat(4, minmax(0, 1fr));
 
+  /* The menu: how far from the top, and how high (also in homeScenes.js). */
+  --lift: clamp(10px, 1.54vw, 26px);
+  --bar: clamp(42px, 6.4vh, 62px);
+
   /* Two sizes of type ... */
   --loud: clamp(28px, min(4.3vw, 7vh), 100px);
   --read: clamp(17px, min(1.62vw, 2.65vh), 32px);
@@ -26,7 +30,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: #9fd6ff; -webkit-text-size-adjust: 100%; }
+html { background: #9fd6ff; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--lift) + var(--bar) + 20px); }
 body { color: var(--ink); font: 500 var(--read)/1.42 var(--face); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img, video, canvas { display: block; max-width: 100%; }
 ul, ol { list-style: none; }
@@ -45,19 +49,31 @@ p, li, dd { text-wrap: pretty; }
 .small li, .jobs p, .shots figcaption, .note { text-wrap: balance; } /* no last word on its own */
 /* Blocks begin at the top of their first capital and end on their last
    baseline, so what looks level is level. */
-.head, .loud, .named, .told, .small, .proof li, .lead, .bar p { text-box: trim-both cap alphabetic; }
+.head, .loud, .named, .told, .small, .proof li, .lead { text-box: trim-both cap alphabetic; }
 /* A link on a line of its own takes one line of text, and 44px to touch. */
 .go { position: relative; display: block; width: fit-content; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .go:hover { text-decoration-thickness: 4px; }
-:is(.go, .bar a, .mail > a)::after { content: ''; position: absolute; left: -9px; right: -9px; top: 50%; height: 44px; transform: translateY(-50%); }
-.pair { display: flex; flex-wrap: wrap; gap: 20px clamp(20px, 2vw, 34px); }
+:is(.go, .bar a)::after { content: ''; position: absolute; left: -9px; right: -9px; top: 50%; height: 44px; transform: translateY(-50%); }
+/* The one thing to press. */
+.main { display: flex; align-items: center; min-height: max(46px, 2.35em); padding: 0 1.3em; border-radius: 99px; background: var(--ink); color: var(--on, #fff); text-decoration: none; transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.6); }
+.main:hover { transform: scale(1.04); }
+.pair { display: flex; flex-wrap: wrap; align-items: center; gap: 20px clamp(20px, 2vw, 34px); }
+/* What matters is full black. What explains it steps back. */
+.faint { color: color-mix(in srgb, currentColor 64%, transparent); }
+.won strong { display: block; font-weight: 600; font-size: 1.28em; line-height: 1.15; letter-spacing: -0.02em; }
+.won strong a { text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.won span:not(.sr-only) { display: block; margin-top: 0.3em; }
 
-/* ---------- the top line ---------- */
-.bar { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: var(--m) var(--m) 0; color: var(--ink); font-weight: 600; transition: color 0.3s; }
-.bar :is(p, a) { white-space: nowrap; }
-.bar a { position: relative; display: block; text-decoration: none; text-box: trim-both cap alphabetic; }
-.bar nav { display: flex; gap: clamp(16px, 2vw, 34px); }
-.bar nav a:hover, .bar nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+/* ---------- the menu ---------- */
+.bar { position: fixed; z-index: 10; top: var(--lift); left: var(--m); right: var(--m); height: var(--bar); display: flex; align-items: center; justify-content: space-between; padding: 0 5px 0 calc(var(--bar) * 0.42); border-radius: 99px; background: #fff; color: #0d0d0f; font-weight: 600; font-size: clamp(16px, min(1.3vw, 2.2vh), 21px); line-height: 1; white-space: nowrap; box-shadow: 0 1px 2px rgba(13, 13, 15, 0.1), 0 12px 32px -8px rgba(13, 13, 15, 0.24); cursor: auto; }
+.bar nav { display: flex; gap: clamp(2px, 0.5vw, 8px); height: calc(100% - 10px); }
+.bar a { position: relative; display: flex; align-items: center; text-decoration: none; }
+.bar .me { font-size: 1.15em; letter-spacing: -0.025em; white-space: pre; }
+.bar nav a { padding: 0 1.15em; border-radius: 99px; transition: background-color 0.2s; }
+.bar nav a:hover { background: #ececef; }
+.bar nav a[aria-current] { background: var(--bg); color: var(--fg); }
+.bar nav .write { background: #0d0d0f; color: #fff; }
+.bar nav .write:hover { background: #3a3a42; }
 
 /* ---------- home: the soft part ---------- */
 .home { position: relative; }
@@ -80,14 +96,20 @@ p, li, dd { text-wrap: pretty; }
 .words > * { transform: translate3d(0, var(--slide, 0), 0); }
 .named + .loud { margin-top: var(--near); }
 .head + .told, .head + .small { margin-top: var(--step); }
-.words--name .loud span { display: block; }
+.words .faint { display: block; }
+.words--hi .faint { margin-top: 0.3em; }
+.words :is(.told > p:not(.won), .small li:not(:first-child), .proof span, .won span) { color: color-mix(in srgb, currentColor var(--rest, 80%), transparent); }
+.words--corox { --rest: 100%; }
 .told { max-width: 33em; }
 .told p { text-wrap: balance; }
-.told > * + * { margin-top: 0.85em; }
+.told > * + * { margin-top: 0.95em; }
+.words .main { margin-top: 1.25em; }
+.words .pair .main, .mail .main { margin-top: 0; }
+.told > .pair { margin-top: 1.25em; }
 .film-source, .round-source { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 /* What comes first in a list of facts is a size up. */
-.proof strong, .small strong { display: block; font-weight: 600; font-size: 1.28em; line-height: 1.15; letter-spacing: -0.02em; }
+.proof strong, .small strong { display: block; font-weight: 600; font-size: 1.36em; line-height: 1.15; letter-spacing: -0.022em; }
 .small li:first-child { margin-bottom: 0.5em; }
 .proof span { display: block; margin-top: 0.35em; text-wrap: balance; }
 
@@ -112,22 +134,25 @@ p, li, dd { text-wrap: pretty; }
 .rows strong { grid-column: 1 / 3; font-weight: 600; font-size: calc(var(--read) * 1.55); line-height: 1.05; letter-spacing: -0.03em; }
 .rows .what { grid-column: 3 / 5; padding-right: 4.4em; text-wrap: balance; }
 .rows .year { grid-column: 4; justify-self: end; }
+.rows .prize { display: block; width: fit-content; margin-top: 0.6em; padding: 0.3em 0.8em; border-radius: 99px; background: var(--bg); color: var(--fg); font-weight: 600; transition: background-color 0.2s, color 0.2s; }
+.rows a:active .prize { background: var(--fg); color: var(--bg); }
 .lead + .rows { margin-top: calc(var(--part) * 0.6); }
 .rows a:active { background: var(--bg); color: var(--fg); }
 @media (hover: hover) {
+  .rows a:hover .prize { background: var(--fg); color: var(--bg); }
   .rows a:hover { background: var(--bg); color: var(--fg); padding-left: clamp(16px, 2vw, 34px); padding-right: clamp(16px, 2vw, 34px); border-radius: 26px; border-color: transparent; }
 }
 
 /* ---------- say hi ---------- */
-.hi { position: relative; z-index: 1; height: 100vh; height: 100svh; overflow: clip; }
+/* Contact fills the window, under the menu. */
+.hi { scroll-margin-top: calc(-1 * (var(--lift) + var(--bar) + 20px)); position: relative; z-index: 1; height: 100vh; height: 100svh; overflow: clip; }
 .hi .loud { font-size: calc(var(--loud) * 0.8); line-height: 1.1; letter-spacing: -0.028em; }
-.mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 22px clamp(18px, 2vw, 34px); }
-.mail > a { position: relative; font-weight: 600; font-size: calc(var(--read) * 1.2); line-height: 1.1; letter-spacing: -0.025em; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
-.mail > a:hover { text-decoration-thickness: 4px; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 18px clamp(18px, 2vw, 34px); }
+.mail > a { font-size: calc(var(--read) * 1.12); letter-spacing: -0.02em; }
 
 /* Links inside running text: a little more to touch, the same place. */
 :is(.told p, .did, dd) > a:not(.go), .did a { text-decoration-thickness: 1.5px; text-underline-offset: 0.24em; }
-:is(.told p, .did, dd) > a:not(.go), .did a, .mail > a { padding: 0.3em 0; margin: -0.3em 0; }
+:is(.told p, .did, dd) > a:not(.go), .did a { padding: 0.3em 0; margin: -0.3em 0; }
 
 /* ---------- other pages: a soft band, then paper ---------- */
 .band { position: relative; height: 42vh; height: 42svh; min-height: 250px; overflow: clip; background: var(--bg); color: var(--fg); --ink: var(--fg); user-select: none; -webkit-user-select: none; }
@@ -138,7 +163,10 @@ p, li, dd { text-wrap: pretty; }
 .sheet { background: #fff; min-height: 56vh; padding: clamp(48px, 5vw, 96px) var(--m); }
 /* Headings are steps up from the reading size, so they never fall below it. */
 .lead { font-weight: 600; font-size: calc(var(--read) * var(--up, 1.75)); line-height: 1.12; letter-spacing: -0.03em; max-width: calc(75% - var(--g) / 4); text-wrap: balance; } /* three columns */
+.lead span { color: var(--quiet); }
+.lead .own { display: block; }
 .lead + .pair { margin-top: var(--step); }
+.medal { width: fit-content; margin-top: var(--step); padding: 0.95em 1.35em 1em; border-radius: clamp(16px, 1.7vw, 30px); background: var(--bg); color: var(--fg); }
 .sheet h2 { font-weight: 600; font-size: calc(var(--read) * 1.35); line-height: 1.1; letter-spacing: -0.026em; text-wrap: balance; }
 .facts dt, .when, .shots figcaption, .note { color: var(--quiet); }
 
@@ -159,8 +187,9 @@ p, li, dd { text-wrap: pretty; }
 
 .jobs li { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px var(--g); align-items: first baseline; }
 .jobs li > :last-child { grid-column: 2 / -1; }
-.jobs h3 { font-weight: 600; font-size: calc(var(--read) * 1.18); line-height: 1.2; letter-spacing: -0.018em; text-wrap: balance; }
-.did { margin-top: 0.6em; max-width: 40em; }
+.jobs h3 { font-weight: 600; font-size: calc(var(--read) * 1.32); line-height: 1.2; letter-spacing: -0.018em; text-wrap: balance; }
+.did { margin-top: 0.6em; max-width: 40em; color: var(--quiet); }
+.did a { color: var(--ink); }
 .did p, .points li { text-wrap: balance; }
 .did p + p { margin-top: 0.4em; }
 
@@ -188,12 +217,14 @@ p, li, dd { text-wrap: pretty; }
 
 .note { margin-top: calc(var(--part) * 0.6); max-width: 40em; }
 .points + .note { margin-top: var(--step); }
-.after { margin-top: var(--part); padding-top: calc(var(--read) * 1.3); border-top: 2px solid; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px var(--g); }
+.after { margin-top: var(--part); padding-top: calc(var(--read) * 1.3); border-top: 2px solid; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px var(--g); }
 
 /* ---------- phones ---------- */
 @media (max-width: 700px) {
   :root { --loud: clamp(25px, min(7.6vw, 4.8vh), 44px); --read: clamp(16px, min(4.5vw, 2.6vh), 19px); --four: minmax(0, 1fr); }
-  .bar { font-size: 16px; }
+  .bar { font-size: 15px; padding-left: 16px; }
+  .bar nav a { padding: 0 9px; }
+  .bar nav .write { padding: 0 13px; }
   .rows a { grid-template-columns: 1fr auto; }
   .rows strong { grid-column: 1; }
   .rows .year { grid-column: 2; }
@@ -227,8 +258,20 @@ p, li, dd { text-wrap: pretty; }
   .steps li:nth-child(n + 3) { border-top: 2px solid rgba(13, 13, 15, 0.16); }
 }
 
-@media (max-width: 350px) {
-  .bar { font-size: 14.5px; }
+/* Narrow phones: a tighter menu, and then only the first name in it. */
+@media (max-width: 389px) {
+  .bar { font-size: 14px; padding-left: 14px; }
+  .bar nav a { padding: 0 7px; }
+  .bar nav .write { padding: 0 11px; }
+}
+@media (max-width: 359px) {
+  .bar .me span { display: none; }
+  .mail .main { padding: 0 1em; font-size: var(--read); letter-spacing: -0.03em; }
+}
+@media (max-width: 329px) {
+  .bar { font-size: 13px; }
+  .bar nav a { padding: 0 5px; }
+  .bar nav .write { padding: 0 9px; }
 }
 
 /* Small phones, and phones on their side: the essentials only. */
@@ -237,13 +280,19 @@ p, li, dd { text-wrap: pretty; }
 }
 @media (max-height: 460px) {
   :root { --read: 15.5px; }
-  .words .small { display: none; }
-  .proof strong { font-size: 1.1em; }
+  .words .small ul { display: none; }
+  .words .small .main { margin-top: 0; }
+  .proof strong, .words .won strong { font-size: 1.1em; }
+  .words .won span:not(.sr-only) { display: none; }
+  .words .main { min-height: 38px; margin-top: 0.8em; }
+  .told > * + * { margin-top: 0.7em; }
 }
 
 @media (max-height: 350px) {
   :root { --read: 14px; --loud: 23px; }
-  .words .told > * + * { margin-top: 0.6em; }
+  .words .told > * + * { margin-top: 0.5em; }
+  .words .main { min-height: 32px; }
+  .words > .proof { margin-top: 12px; padding-top: 12px; }
 }
 
 /* ---------- without WebGL: an ordinary page ---------- */

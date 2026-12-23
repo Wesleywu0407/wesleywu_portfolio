@@ -1,24 +1,24 @@
-/* The top line of every page. It belongs to the coloured part and scrolls away
- * with it, so it never sits on top of anything being read. */
-export default function Bar({ here, home }) {
-  const links = [
-    ['Work', '#/work'],
-    ['Experience', '#/experience'],
-    ['Contact', '#contact'],
-  ]
+/* The menu: one soft white bar that stays at the top of every page. The page
+ * you are on is filled with that page's colour, and writing to Wesley is the
+ * one solid button. */
+const LINKS = [
+  ['Work', '#/work'],
+  ['Experience', '#/experience'],
+]
+
+export default function Bar({ here, onHome }) {
   return (
     <header className="bar">
-      {home ? (
-        <p>Wesley Wu</p>
-      ) : (
-        <a href="#/">Wesley Wu</a>
-      )}
+      <a className="me" href="#/" onClick={onHome}>
+        Wesley<span> Wu</span>
+      </a>
       <nav aria-label="Main">
-        {links.map(([label, href]) => (
+        {LINKS.map(([label, href]) => (
           <a key={label} href={href} aria-current={here === label ? 'page' : undefined}>
             {label}
           </a>
         ))}
+        <a className="write" href="#contact">Contact</a>
       </nav>
     </header>
   )
