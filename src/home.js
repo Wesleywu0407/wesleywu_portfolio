@@ -2,7 +2,6 @@
  * official page; anything a team made says so. */
 export const HERO = {
   role: 'Software engineer in Brisbane.',
-  line: 'I build games you play with your whole body.',
   open: 'Open to graduate and junior roles',
   facts: ['AI Solution Architect at NUAXION', 'Master of IT student at UQ'],
   link: { label: 'See my work', href: '#/work' },

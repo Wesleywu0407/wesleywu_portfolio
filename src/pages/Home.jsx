@@ -53,7 +53,7 @@ export default function Home() {
             <p className="plain" aria-hidden="true">Wesley Wu</p>
             <h1 className="sr-only" id="t-name">Wesley Wu</h1>
             <p className="head loud">
-              {HERO.role} <span className="faint">{HERO.line}</span>
+              {HERO.role}
             </p>
             <div className="small">
               <ul>
