@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { NAV_LINKS } from '../data.js'
 
 function BrisbaneClock() {
@@ -21,6 +21,14 @@ function BrisbaneClock() {
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
+  // The bar slides away while the page scrolls down, so it never sits on top
+  // of the text being read, and comes back on the first scroll up.
+  const [away, setAway] = useState(false)
+  const [settled, setSettled] = useState(false)
+  // Back on screen part-way down the page, it gets a plain backing so it can
+  // be read over whatever is underneath.
+  const [solid, setSolid] = useState(false)
+  const reduce = useReducedMotion()
   const toggleRef = useRef(null)
   const panelRef = useRef(null)
 
@@ -49,6 +57,23 @@ export default function Nav() {
     }
   }, [open, close])
 
+  useEffect(() => {
+    const done = setTimeout(() => setSettled(true), 1200)
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (y < 80 || y < last - 6) setAway(false)
+      else if (y > last + 6) setAway(true)
+      setSolid(y >= 80)
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      clearTimeout(done)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
   // A wider viewport gets the inline links back, so drop the panel with it.
   useEffect(() => {
     const media = window.matchMedia('(min-width: 721px)')
@@ -60,10 +85,16 @@ export default function Nav() {
   return (
     <>
       <motion.header
-        className="nav"
+        className={solid ? 'nav nav--solid' : 'nav'}
         initial={{ y: -60, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        animate={away && !open ? { y: -90, opacity: 0 } : { y: 0, opacity: 1 }}
+        transition={
+          settled
+            ? { duration: reduce ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }
+            : { duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }
+        }
+        // Keyboard users reach the links by tabbing: bring the bar back for them.
+        onFocusCapture={() => setAway(false)}
       >
         <div className="nav-inner">
           <a href="#top" className="brand" data-cursor="TOP">Wesley Wu</a>

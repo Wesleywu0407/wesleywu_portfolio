@@ -24,7 +24,7 @@ export default function Contact() {
     <section id="contact" className="inverted contact sec-pad" aria-labelledby="contact-title">
       <div className="wrap">
         <Reveal as="span" className="label" y={0}>
-          Contact — Brisbane / remote
+          Contact — Brisbane
         </Reveal>
 
         <Reveal as="h2" className="contact-title" id="contact-title" y={60} delay={0.05}>
@@ -34,8 +34,8 @@ export default function Contact() {
 
         <Reveal as="div" className="contact-sub" y={20} delay={0.15}>
           <p>
-            I'm seeking graduate software engineering and full-stack development
-            opportunities in Australia.
+            I'm looking for a graduate or junior software engineering role in
+            Australia.
           </p>
           <p>
             For roles, collaborations or technical conversations, feel free to get in

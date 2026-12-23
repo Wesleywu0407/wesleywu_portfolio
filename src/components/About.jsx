@@ -2,9 +2,9 @@ import Reveal from './Reveal.jsx'
 import { PROFILE, SKILLS } from '../data.js'
 
 const FACTS = [
-  ['Now', 'Software Engineer Intern (R&D) — HDRE'],
+  ['Now', 'AI Solution Architect — NUAXION'],
   ['Study', PROFILE.studying],
-  ['Focus', 'Full-stack software engineering'],
+  ['Focus', 'Interactive software and AI features'],
   ['Strength', 'Engineering + interaction design'],
   ['Location', PROFILE.location],
   ['Open to', PROFILE.openTo],
@@ -33,8 +33,8 @@ export default function About() {
             </p>
             <div className="about-body">
               <p>
-                I am completing a Master of Information Technology at the University of
-                Queensland and working as a Software Engineer Intern at HDRE.
+                I am studying a Master of Information Technology at the University of
+                Queensland and working as an AI Solution Architect at NUAXION.
               </p>
               <p>
                 I build across the full product stack — from responsive interfaces and
@@ -42,9 +42,9 @@ export default function About() {
                 applications.
               </p>
               <p>
-                My work includes a renewable-energy research dashboard, a full-stack
-                portfolio and content-management platform built for a 3D/CG designer, and
-                an ambitious browser-based 3D game.
+                My work includes Veilcore, a set of browser games you play with your
+                hands and body; Formosa Bauhaus, a 3D online clothing store; and a
+                dashboard for Australian electricity market data.
               </p>
               <p>
                 My visual and interaction-design skills help me build software that is

@@ -126,7 +126,7 @@ export default function ProjectPage({ slug }) {
         {gallery.length > 0 && (
           <Reveal as="section" className="p-block" aria-labelledby="p-shots">
             <h2 className="p-h" id="p-shots">Screens</h2>
-            <div className="p-gallery">
+            <div className={gallery.length > 2 ? 'p-gallery p-gallery--packed' : 'p-gallery'}>
               {gallery.map((shot) => (
                 <figure key={shot.src}>
                   <img src={asset(shot.src)} alt={shot.alt} loading="lazy" decoding="async" />

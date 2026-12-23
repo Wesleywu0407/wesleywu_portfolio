@@ -4,10 +4,11 @@ import { PROFILE, RESUME_URL, SOCIALS } from '../data.js'
 const NAME = 'WESLEY WU'
 
 // Kept short enough that no value wraps mid-phrase in the hero column.
+// Each award is spelled out with its event further down, under Experience.
 const FACTS = [
-  ['Currently', 'Software Engineer Intern (R&D), HDRE'],
+  ['Currently', 'AI Solution Architect, NUAXION'],
   ['Studying', 'Master of IT, University of Queensland'],
-  ['Graduating', PROFILE.graduating],
+  ['Awards', 'Smart Tech Award · 2nd Place, Best Exhibition'],
   ['Based in', PROFILE.location],
 ]
 
@@ -27,8 +28,8 @@ export default function Hero({ ready }) {
     <section className="hero" id="top" aria-labelledby="hero-name">
       <div className="hero-stage">
         <motion.div className="hero-intro" {...rise(0.5)}>
-          <span className="label">Portfolio — 2026</span>
-          <p className="hero-role">{PROFILE.role}</p>
+          <span className="label">{PROFILE.roleTitle} — Brisbane</span>
+          <p className="hero-role">{PROFILE.doing}</p>
           <p className="hero-summary">{PROFILE.summary}</p>
 
           <div className="hero-actions">

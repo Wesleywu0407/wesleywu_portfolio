@@ -218,6 +218,14 @@ img { max-width: 100%; display: block; }
   mix-blend-mode: difference;
   color: #fff;
 }
+/* Part-way down the page the bar sits over text, so it stops blending and
+   takes the page's own paper and ink. */
+.nav--solid {
+  mix-blend-mode: normal;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--line);
+}
 .nav-inner {
   display: flex;
   align-items: center;
@@ -427,14 +435,18 @@ img { max-width: 100%; display: block; }
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-  max-width: min(38vw, 430px);
+  max-width: min(40vw, 540px);
 }
+/* What he does, as the first thing read: big enough to take in at a glance. */
 .hero-role {
+  margin-top: 6px;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.35rem, 2.6vw, 2rem);
-  line-height: 1.15;
-  color: var(--ink-2);
+  font-size: clamp(1.7rem, 3.5vw, 3.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
 }
 .hero-summary {
   margin-top: 12px;
@@ -518,9 +530,12 @@ img { max-width: 100%; display: block; }
   .hero { height: auto; min-height: 100svh; overflow: visible; }
   .hero-stage {
     height: 100svh;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 20px;
   }
+  /* The name sits at the foot of the screen, as on a wide window, which leaves
+     the figure the whole middle to stand in. */
+  .hero-name { margin-top: auto; }
   .hero-intro {
     position: static;
     max-width: none;
@@ -637,7 +652,8 @@ section { position: relative; }
   font-weight: 400;
   text-transform: uppercase;
   font-size: clamp(2.4rem, 6.6vw, 5.6rem);
-  line-height: 0.92;
+  /* Loose enough that a comma on one line clears the capitals on the next. */
+  line-height: 1.1;
   letter-spacing: 0.01em;
   margin-top: 16px;
   text-wrap: balance;
@@ -952,7 +968,12 @@ section { position: relative; }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: clamp(16px, 2.4vw, 30px);
+  align-items: start;
 }
+/* Three or more shots of mixed shapes pack into two columns, so a tall phone
+   screenshot sits beside a stack of wide ones instead of leaving a hole. */
+.p-gallery--packed { display: block; columns: 2 260px; column-gap: clamp(16px, 2.4vw, 30px); }
+.p-gallery--packed figure { break-inside: avoid; margin-bottom: clamp(16px, 2.4vw, 30px); }
 .p-gallery figure { border: 1px solid var(--line); background: var(--paper-2); }
 .p-gallery img { width: 100%; height: auto; display: block; }
 .p-gallery figcaption {
@@ -1187,7 +1208,8 @@ section { position: relative; }
   text-transform: uppercase;
   font-size: clamp(3.4rem, 14vw, 13rem);
   line-height: 0.86;
-  margin: 26px 0 10px;
+  /* Room for the italic line's descenders before the text below. */
+  margin: 26px 0 clamp(26px, 4.4vw, 60px);
 }
 .contact-title .serif {
   font-family: var(--font-serif);

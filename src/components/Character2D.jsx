@@ -272,6 +272,8 @@ export default function Character2D() {
       narrow: window.innerWidth < 900,
       reduced: media.matches,
       heroBottom: window.innerHeight,
+      heroHeight: STOPS[0].height,
+      heroLift: STOPS[0].lift,
       path: [],
     }
 
@@ -284,6 +286,29 @@ export default function Character2D() {
         state.heroBottom = heroRect.bottom + window.scrollY
       } else {
         state.heroBottom = window.innerHeight
+      }
+      // Stand him on the wordmark at any window size: measure where the name
+      // really is instead of trusting one number tuned for a wide screen. On a
+      // narrow window the intro and the facts sit above him, so he is sized to
+      // fit between them and the name.
+      const name = document.querySelector('.hero-name')
+      if (name) {
+        const vh = window.innerHeight / 100
+        const nameTop = name.getBoundingClientRect().top + window.scrollY
+        let ceiling = 72
+        if (state.narrow) {
+          for (const selector of ['.hero-intro', '.hero-side']) {
+            const box = document.querySelector(selector)?.getBoundingClientRect()
+            if (box && box.top + window.scrollY < nameTop) {
+              ceiling = Math.max(ceiling, Math.min(box.bottom + window.scrollY, nameTop))
+            }
+          }
+        }
+        state.heroHeight = Math.max(12, Math.min(52, (nameTop - ceiling - 10) / vh))
+        state.heroLift =
+          (window.innerHeight - nameTop - parseFloat(getComputedStyle(name).fontSize) * 0.02) / vh
+        STOPS[0].height = state.heroHeight
+        STOPS[0].lift = state.heroLift
       }
       state.path = buildPath(Math.max(1, document.body.scrollHeight - window.innerHeight))
     }
@@ -653,8 +678,19 @@ export default function Character2D() {
       )
       layer.current.dataset.backlog = backlog.toFixed(2)
 
-      const displayHeight = state.narrow ? NARROW_HEIGHT : state.height
-      const displayLift = state.narrow ? NARROW_LIFT : state.lift
+      // On a narrow window he starts on the name, rides up with it as the page
+      // scrolls, and settles at his usual height beside the text.
+      let displayHeight = state.height
+      let displayLift = state.lift
+      if (state.narrow) {
+        const scrolled = window.scrollY / (window.innerHeight / 100)
+        const mix =
+          state.heroLift < NARROW_LIFT
+            ? clamp01(scrolled / (NARROW_LIFT - state.heroLift))
+            : clamp01(scrolled / 45)
+        displayLift = state.heroLift + (NARROW_LIFT - state.heroLift) * mix
+        displayHeight = state.heroHeight + (NARROW_HEIGHT - state.heroHeight) * mix
+      }
 
       figure.current.style.height = `${displayHeight}vh`
       figure.current.style.transform =
@@ -743,6 +779,8 @@ export default function Character2D() {
     resizeObserver.observe(document.body)
     window.addEventListener('scroll', readProgress, { passive: true })
     window.addEventListener('resize', measure)
+    // The name's size is only final once its font has arrived.
+    document.fonts?.ready.then(measure)
     window.addEventListener('pointermove', onPointer, { passive: true })
     document.addEventListener('pointerleave', onLeave)
     window.addEventListener('blur', onLeave)
