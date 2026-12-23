@@ -54,7 +54,7 @@ export default function Home() {
               {HERO.line} <span>{HERO.dare}</span>
             </p>
             <ul className="small">
-              <li className="phone">Software engineer in Brisbane</li>
+              <li><strong>{HERO.role}</strong></li>
               {HERO.facts.map((f) => (
                 <li key={f}>{f}</li>
               ))}

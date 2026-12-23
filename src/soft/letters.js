@@ -14,19 +14,8 @@ const DRAWN = {
   N: { width: 0.7, stem: 0.19, legs: [[0.095, 0, 0.095, 1], [0.12, 0, 0.58, 1], [0.605, 0, 0.605, 1]] },
   M: { width: 0.94, stem: 0.19, legs: [[0.095, 0, 0.095, 1], [0.13, 0, 0.47, 0.8], [0.81, 0, 0.47, 0.8], [0.845, 0, 0.845, 1]] },
 }
-/* Four legs run together when a line is squeezed. So W is drawn a second time,
- * lighter and with deeper notches, and a squeezed W lies between the two. */
-const SQUEEZED = {
-  W: { stem: 0.16, legs: [[0.08, 0, 0.29, 1], [0.495, 0, 0.33, 1], [0.525, 0, 0.69, 1], [0.94, 0, 0.73, 1]] },
-}
-function legsOf(ch, sx) {
-  const a = DRAWN[ch]
-  const b = SQUEEZED[ch]
-  const t = b ? clamp((0.9 - sx) / 0.28, 0, 1) : 0
-  const mix = (u, v) => u + (v - u) * t
-  return t ? { stem: mix(a.stem, b.stem), legs: a.legs.map((leg, i) => leg.map((v, j) => mix(v, b.legs[i][j]))) } : a
-}
-const GAP = 0.085
+const GAP = 0.085 // between letters
+const LEAD = 0.14 // between lines; they must not touch, even when they swell
 
 /** Wait for the lettering font. Nothing may be measured before this. */
 export async function loadFace() {
@@ -73,72 +62,59 @@ export function lay(text) {
   return line
 }
 
-function drawLegs(ctx, { stem, legs }, x, base, cap, sx) {
+function drawLegs(ctx, { stem, legs }, x, base, cap) {
   const half = (stem / 2) * cap
   const top = base - cap
   for (const [x0, y0, x1, y1] of legs) {
     ctx.beginPath()
-    ctx.moveTo(x + (x0 * cap - half) * sx, top + y0 * cap)
-    ctx.lineTo(x + (x0 * cap + half) * sx, top + y0 * cap)
-    ctx.lineTo(x + (x1 * cap + half) * sx, top + y1 * cap)
-    ctx.lineTo(x + (x1 * cap - half) * sx, top + y1 * cap)
+    ctx.moveTo(x + x0 * cap - half, top + y0 * cap)
+    ctx.lineTo(x + x0 * cap + half, top + y0 * cap)
+    ctx.lineTo(x + x1 * cap + half, top + y1 * cap)
+    ctx.lineTo(x + x1 * cap - half, top + y1 * cap)
     ctx.closePath()
     ctx.fill()
   }
 }
 
-/** Draw a line with its capitals standing on `base`; sx widens it. */
-export function drawLine(ctx, text, x, base, cap, sx = 1) {
-  const size = cap / capRatio()
+/** Draw a line with its capitals standing on `base`. */
+export function drawLine(ctx, text, x, base, cap) {
+  ctx.font = `400 ${cap / capRatio()}px ${FACE}`
+  ctx.textBaseline = 'alphabetic'
   for (const g of lay(text).glyphs) {
-    const left = x + g.x * cap * sx
-    if (DRAWN[g.ch]) {
-      drawLegs(ctx, legsOf(g.ch, sx), left, base, cap, sx)
-      continue
-    }
-    ctx.save()
-    ctx.translate(left, base)
-    ctx.scale(sx, 1)
-    ctx.font = `400 ${size}px ${FACE}`
-    ctx.textBaseline = 'alphabetic'
-    ctx.fillText(g.ch, g.ink * cap, 0)
-    ctx.restore()
+    const left = x + g.x * cap
+    if (DRAWN[g.ch]) drawLegs(ctx, DRAWN[g.ch], left, base, cap)
+    else ctx.fillText(g.ch, left + g.ink * cap, base)
   }
 }
 
-/* Choose how to set a title in a box: `ways` lists possible line breaks. The
- * lines are widened or narrowed to one shared width, so the block has straight
- * sides; only when their lengths are too different is each set as wide as it
- * will go. A way that reaches both sides of the box beats one that does not;
- * after that, the one that covers the most of it wins. */
-export function setTitle(ways, { x, y, w, h, gap = 20, min = 0.86, max = 1.22 }) {
+/* The letters keep their own proportions and are the same height everywhere:
+ * big enough to poke, small enough to leave the page room to breathe. The
+ * longest name on the home page takes two thirds of a window that lies down,
+ * and most of one that stands up. */
+export const capFor = (mode, H, avail) =>
+  Math.min(H * 0.23, mode === 'wide' ? (avail * 0.68) / lay('WESLEY WU').width : (avail * (mode === 'mid' ? 0.84 : 1)) / lay('VEILCORE').width)
+
+/* Set a title in a box, no higher than `cap`. `ways` lists possible line
+ * breaks, the preferred one first: a later one is only used when it lets the
+ * letters be clearly bigger. */
+export function setTitle(ways, { x, y, w, h, cap: most }) {
   let best = null
   for (const lines of ways) {
-    const room = (h - gap * (lines.length - 1)) / lines.length
-    const cap = Math.min(room, ...lines.map((t) => w / (lay(t).width * min)))
-    if (cap <= 0) continue
-    const own = lines.map((t) => lay(t).width * cap)
-    const block = Math.min(w, ...own.map((o) => o * max))
-    const even = block > w * 0.6 && own.every((o) => o * min <= block + 1)
-    const across = own.map((o) => Math.min(max, (even ? block : w) / o))
-    const area = lines.reduce((a, t, i) => a + lay(t).width * across[i] * cap * cap, 0)
-    const fill = Math.min(1, ...own.map((o, i) => (o * across[i]) / w))
-    const full = fill > 0.985
-    const score = area * fill
-    if (!best || (full === best.full ? score > best.score * 1.06 : full)) best = { lines, cap, across, score, full }
+    const n = lines.length
+    const cap = Math.min(most, h / (n + (n - 1) * LEAD), ...lines.map((t) => w / lay(t).width))
+    if (!best || cap > best.cap * 1.3) best = { lines, cap }
   }
-  const { lines, cap, across, full } = best
-  const rows = lines.map((text, i) => ({ text, base: y + cap + i * (cap + gap), sx: across[i] }))
-  return { cap, x, rows, full, height: cap * lines.length + gap * (lines.length - 1) }
+  const { lines, cap } = best
+  const rows = lines.map((text, i) => ({ text, base: y + cap + i * cap * (1 + LEAD) }))
+  return { cap, x, rows, height: cap * (lines.length + (lines.length - 1) * LEAD) }
 }
 
-export const drawTitle = (ctx, { cap, x, rows }) => rows.forEach((r) => drawLine(ctx, r.text, x, r.base, cap, r.sx))
+export const drawTitle = (ctx, { cap, x, rows }) => rows.forEach((r) => drawLine(ctx, r.text, x, r.base, cap))
 
-/** How a title inflates (see field.js). Squeezed letters have narrower gaps, so
- * less of them is closed. */
-export const balloon = ({ cap, rows }) => ({
+/** How a title inflates (see field.js). */
+export const balloon = ({ cap }) => ({
   L: 400,
-  round: clamp(cap * 0.019, 2.5, 8),
-  close: clamp(cap * 0.024, 2.5, 10) * Math.min(1, ...rows.map((r) => r.sx / 0.9)),
+  round: clamp(cap * 0.019, 1.5, 8),
+  close: clamp(cap * 0.024, 1.5, 10),
   grow: cap * 0.005,
 })

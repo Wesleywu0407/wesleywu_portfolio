@@ -1,4 +1,4 @@
-import { balloon, drawTitle, lay, setTitle } from './letters.js'
+import { balloon, capFor, drawTitle, setTitle } from './letters.js'
 
 /* Where everything on the home page goes, for any window, and how each big
  * object is drawn. One function decides both, so the words on the page and the
@@ -27,12 +27,12 @@ export const margin = (W) => Math.round(clamp(W * 0.028, 18, 60))
 export const gutter = (W) => Math.round(clamp(W * 0.024, 16, 40))
 export const modeOf = (W, H) => ((W >= 860 && W / H > 1.08) || W / H > 1.5 ? 'wide' : W > 700 ? 'mid' : 'phone')
 
-/* `tall` holds the measured height of each block of words. Words end on the
- * bottom margin; the object above them gets everything that is left. `as` says
- * how a block is set (see "The words of a scene" in site.css):
- *   column  one under the other      row    headline left, details right
- *   beside  the same, with the headline up beside a short line of letters
- *   halves  headline and text left, the facts right
+/* `tall` holds the measured height of each block of words. An object and its
+ * words are one group: the words start right under the object (or beside it, on
+ * its middle), and the group sits in the middle of the window. `as` says how a
+ * block is set (see "The words of a scene" in site.css):
+ *   column  one under the other
+ *   row     headline left, details right
  *   split   as wide as the two things above it */
 export function plan(W, H, tall = {}) {
   const mode = modeOf(W, H)
@@ -42,7 +42,7 @@ export function plan(W, H, tall = {}) {
   const g = gutter(W)
   const avail = W - 2 * m
   const top = m + (H < 560 ? 34 : clamp(H * 0.055, 42, 60)) // the first line under the top bar
-  const air = clamp(H * 0.05, 18, 54) // between an object and its words
+  const air = clamp(H * 0.062, 24, 68) // between an object and its words
   const p = { W, H, m, g, top, mode, text: {} }
   // the twelve columns, and the first one that starts at x or after it
   const line = (k) => m + ((k - 1) * (avail + g)) / 12
@@ -50,52 +50,30 @@ export function plan(W, H, tall = {}) {
     for (let k = 1; k <= 12; k += 1) if (line(k) >= x - 1) return line(k)
     return x
   }
-  const roomFor = (key, start = top) => Math.max(70, H - start - m - air - (tall[key] ?? 0))
-  const rowGap = (h) => clamp(h * 0.042, 10, 34) // rows of letters must not touch, even when they swell
-  // Words along the bottom. Returns the top of an object this high: it stays
-  // close to its words, and most of what is left over is above it.
-  const over = (key, height, start = top) => {
-    p.text[key] = { left: m, right: m, bottom: m, as: mode === 'phone' ? 'column' : 'row' }
-    const spare = Math.max(0, roomFor(key, start) - height)
-    return start + spare - Math.min(spare * 0.4, air)
+  const roomFor = (key) => Math.max(70, H - top - m - air - (tall[key] ?? 0))
+  // Places the words of a group and returns the top of its object.
+  const over = (key, height) => {
+    const y = top + Math.max(0, roomFor(key) - height) * 0.46
+    p.text[key] = { left: m, right: m, top: y + height + air, as: wide ? 'row' : 'column' }
+    return y
+  }
+  const beside = (key, middle, place) => {
+    const h = tall[key] ?? 0
+    p.text[key] = { ...place, top: clamp(middle - h / 2, top, Math.max(top, H - m - h)), as: 'column' }
   }
   const drop = (t, y) => t.rows.forEach((r) => (r.base += y))
-  const widthOf = (t, i) => lay(t.rows[i].text).width * t.cap * t.rows[i].sx
-  // A long line and a short one: the long one fills the width, the short one
-  // keeps the same letters.
-  const fillFirst = (t) => {
-    const sx = avail / (lay(t.rows[0].text).width * t.cap)
-    t.rows.forEach((r) => (r.sx = sx))
-  }
   const near = clamp(W * 0.03, 22, 60) // between an object and words beside it
 
-  // ---- the name. Where two lines of it fill the window, the second one is
-  // short and the headline sits beside it. Otherwise it is set in three.
-  const foot = mid ? (tall.facts ?? 80) + air : 0 // the facts, along the bottom of a square window
-  const two = !(mode === 'phone') && setTitle([['WESLEY', 'WU']], { x: m, y: 0, w: avail, h: H - top - m - foot, gap: clamp((H - top - m - foot) * 0.03, 12, 36), min: mid ? 0.6 : 0.78, max: 1.36 })
-  if (!two || (mid && two.height < (H - top - m - foot) * 0.84)) {
-    const h = roomFor('name')
-    const box = { x: m, y: 0, w: avail, h, gap: rowGap(h), min: 0.72, max: 1.8 }
-    p.name = setTitle([['WES', 'LEY', 'WU']], box)
-    if (!p.name.full) fillFirst((p.name = setTitle([['WESLEY', 'WU']], box)))
-    drop(p.name, over('name', p.name.height))
-  } else {
-    fillFirst(two)
-    drop(two, H - m - foot - two.height)
-    p.name = two
-    const x = from(Math.max(line(7), m + widthOf(two, 1) + near))
-    p.text.name = mid
-      ? { left: m, right: m, bottom: m, as: 'beside', vars: { '--beside': `${x - m}px`, '--foot': `${air}px` } }
-      : { left: x, right: m, bottom: m, as: 'column' }
+  // ---- the names, all in letters of one height
+  const cap = capFor(mode, H, avail)
+  const name = (key, ways) => {
+    const t = setTitle(ways, { x: m, y: 0, w: avail, h: roomFor(key), cap })
+    drop(t, over(key, t.height))
+    p[key] = t
   }
-
-  // ---- Veilcore
-  {
-    const h = roomFor('veilcore')
-    p.veilcore = setTitle(wide ? [['VEILCORE']] : [['VEILCORE'], ['VEIL', 'CORE']], { x: m, y: 0, w: avail, h, gap: rowGap(h), min: 0.74, max: 2.1 })
-    drop(p.veilcore, over('veilcore', p.veilcore.height))
-    if (mid) p.text.veilcore.as = 'halves'
-  }
+  name('name', wide ? [['WESLEY WU']] : [['WESLEY', 'WU']])
+  name('veilcore', [['VEILCORE']])
+  name('hi', [['SAY HI']])
 
   // ---- the shop. Both signs fit in the picture, or only the second one does;
   // a shape in between would cut the first sign in half.
@@ -106,8 +84,8 @@ export function plan(W, H, tall = {}) {
       const x = line(5)
       const w = W - m - x
       const h = Math.min(w / whole, H - top - m)
-      p.formosa = { x, y: H - m - h, w, h }
-      p.text.formosa = { left: m, width: x - g - m, bottom: m, as: 'column' }
+      p.formosa = { x, y: top + (H - top - m - h) / 2, w, h }
+      beside('formosa', p.formosa.y + h / 2, { left: m, width: x - g - m })
     } else {
       const room = roomFor('formosa')
       let h = Math.min(room, avail / 0.8)
@@ -141,7 +119,7 @@ export function plan(W, H, tall = {}) {
         const across = Math.min(each * 0.66, (W - m - line(6) - 9 * gap) / 10)
         const x = W - m - 10 * across - 9 * gap
         p.velvet = { pads: grid(10, x, top, across, each, gap), screen: null, y: top, h }
-        p.text.velvet = { left: m, width: x - near - m, bottom: m, as: 'column' }
+        beside('velvet', top + h / 2, { left: m, width: x - near - m })
       }
     } else {
       const gap = mode === 'phone' ? 3 : 5
@@ -173,36 +151,10 @@ export function plan(W, H, tall = {}) {
   if (wide) {
     const R = Math.min((H - top - m) / 1.82, W * 0.28)
     p.corox = { R, cx: m + R * 0.95, cy: H - m - 0.82 * R }
-    p.text.corox = { left: from(m + R * 1.9 + near), right: m, bottom: m, as: 'column' }
+    beside('corox', H - m - 0.86 * R, { left: from(m + R * 1.9 + near), right: m })
   } else {
-    const R = Math.min(avail / 1.9, roomFor('corox') / 1.82)
-    over('corox', 1.82 * R)
-    p.corox = { R, cx: W / 2, cy: top + (roomFor('corox') - 1.82 * R) / 2 + R } // it floats midway
-  }
-
-  // ---- say hi
-  if (mid) {
-    // two rows down the whole window, and the words beside the short one
-    const h = H - 2 * m
-    const t = setTitle([['SAY', 'HI']], { x: m, y: 0, w: avail, h, gap: rowGap(h), min: 0.72, max: 1.3 })
-    fillFirst(t)
-    drop(t, H - m - t.height)
-    p.hi = t
-    p.text.hi = { left: from(Math.max(line(7), m + widthOf(t, 1) + near)), right: m, bottom: m, as: 'column' }
-  } else {
-    const h = roomFor('hi', m)
-    const box = { x: m, y: 0, w: avail, h, gap: rowGap(h), min: 0.72, max: 1.7 }
-    p.hi = setTitle([['SAY HI']], box)
-    if (!wide) {
-      // on a phone, two lines, each as wide as it will go
-      const t = setTitle([['SAY', 'HI']], box)
-      const fill = t.rows.map((r) => avail / (lay(r.text).width * t.cap))
-      if (fill[0] <= box.max) {
-        t.rows.forEach((r, i) => (r.sx = Math.min(box.max, fill[i])))
-        p.hi = t
-      }
-    }
-    drop(p.hi, over('hi', p.hi.height, m))
+    const R = Math.min((avail * 0.86) / 1.9, roomFor('corox') / 1.82)
+    p.corox = { R, cx: W / 2, cy: over('corox', 1.82 * R) + R }
   }
   return p
 }

@@ -1,14 +1,14 @@
 import { useLayoutEffect, useRef } from 'react'
 import Bar from './Bar.jsx'
 import fingers from '../soft/fingers.js'
-import { margin } from '../soft/homeScenes.js'
-import { balloon, drawTitle, loadFace, setTitle } from '../soft/letters.js'
+import { margin, modeOf } from '../soft/homeScenes.js'
+import { balloon, capFor, drawTitle, loadFace, setTitle } from '../soft/letters.js'
 import { createStage } from '../soft/stage.js'
 import setPageColour from '../pageColour.js'
 
 /* The top of every page but the home page: its name, inflated, on its own
  * colour. `breaks` lists the ways the name may be set, e.g.
- * [['CLUB VELVET'], ['CLUB', 'VELVET']]; whichever comes out biggest wins. */
+ * [['CLUB VELVET'], ['CLUB', 'VELVET']], the preferred way first. */
 export default function Band({ title, breaks, tone, here }) {
   const el = useRef(null)
   const key = breaks.map((b) => b.join('/')).join('|')
@@ -32,7 +32,9 @@ export default function Band({ title, breaks, tone, here }) {
         const m = margin(W)
         const top = m + (H < 380 ? 34 : 42)
         const h = H - top - m
-        const t = setTitle(breaks, { x: m, y: top, w: W - 2 * m, h, gap: Math.max(10, h * 0.05), min: 0.76, max: 2.1 })
+        const mode = modeOf(W, innerHeight)
+        const cap = capFor(mode, innerHeight, W - 2 * m) * (mode === 'mid' ? 0.66 : 0.86) // a step down from the home page
+        const t = setTitle(breaks, { x: m, y: top, w: W - 2 * m, h, cap })
         const drop = h - t.height
         t.rows.forEach((r) => (r.base += drop))
         return { ...balloon(t), draw: (ctx) => drawTitle(ctx, t) }

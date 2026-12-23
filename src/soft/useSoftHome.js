@@ -54,19 +54,18 @@ export default function useSoftHome(art) {
     }
 
     // ---- laying out ------------------------------------------------------
-    const put = (t, { left, right, width, bottom, as, vars = {} }) => {
+    const put = (t, { left, right, width, top, as, vars = {} }) => {
       t.dataset.as = as
       t.style.left = `${left}px`
       t.style.right = right === undefined ? 'auto' : `${right}px`
       t.style.width = width === undefined ? 'auto' : `${width}px`
-      t.style.bottom = `${bottom}px`
+      t.style.top = `${top}px`
       for (const [name, value] of Object.entries(vars)) t.style.setProperty(name, value)
     }
     // Objects take the room the words leave, and the words are set to line up
     // with the objects, so go round until both agree.
-    const facts = el.querySelector('.words--name .small')
     const measure = () => {
-      const tall = { facts: facts.offsetHeight }
+      const tall = {}
       for (const t of texts) tall[t.dataset.scene] = t.offsetHeight
       return tall
     }

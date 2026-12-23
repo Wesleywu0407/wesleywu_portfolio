@@ -4,7 +4,7 @@ import { EDUCATION, EXPERIENCE, RECOGNITION, SKILLS } from '../data.js'
 import knit from '../knit.js'
 import { TONE } from '../tones.js'
 
-const BREAKS = [['EXPERIENCE'], ['EXPERI', 'ENCE']]
+const BREAKS = [['EXPERIENCE']]
 
 function Entries({ items }) {
   return (

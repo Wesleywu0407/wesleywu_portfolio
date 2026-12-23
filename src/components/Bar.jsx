@@ -9,11 +9,7 @@ export default function Bar({ here, home }) {
   return (
     <header className="bar">
       {home ? (
-        <p>
-          <span className="first">Software engineer in Brisbane</span>
-          <span className="later">Wesley Wu, software engineer in Brisbane</span>
-          <span className="phone">Wesley Wu</span>
-        </p>
+        <p>Wesley Wu</p>
       ) : (
         <a href="#/">Wesley Wu</a>
       )}
