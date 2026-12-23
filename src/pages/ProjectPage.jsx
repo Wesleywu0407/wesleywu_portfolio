@@ -6,7 +6,7 @@ import { TONE } from '../tones.js'
 import { asset } from '../useHashRoute.js'
 
 // How a title may be set in balloon letters: on one line, or broken in two.
-const OWN = { cheesehunter: ['CHEESE', 'HUNTER'], 'deep-q-network': ['DEEP', 'Q-NETWORK'], veilcore: ['VEIL', 'CORE'], runespire: ['RUNE', 'SPIRE'] }
+const OWN = { veilcore: ['VEIL', 'CORE'], runespire: ['RUNE', 'SPIRE'] }
 const ways = ({ slug, title }) => {
   const t = title.toUpperCase()
   const parts = OWN[slug] ?? t.split(' ')

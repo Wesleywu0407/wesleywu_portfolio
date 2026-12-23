@@ -152,34 +152,6 @@ export const PROJECTS = [
       'Co-op over a local network, with the server in charge.',
     ],
   },
-  {
-    slug: 'deep-q-network',
-    title: 'Deep Q-Network',
-    line: 'An agent that learns to make decisions in a simulated environment, built with PyTorch and Gymnasium.',
-    year: '2025',
-    lead: 'A reinforcement-learning agent, trained to make decisions in a simulated environment.',
-    made: 'Python, PyTorch, Gymnasium',
-    note: 'A university project. The repository is not public.',
-  },
-  {
-    slug: 'cheesehunter',
-    title: 'CheeseHunter',
-    line: 'A planning agent that finds the best route with A* and uniform-cost search, guided by a custom heuristic.',
-    year: '2025',
-    lead: 'A planning agent that finds the best route through a grid with A* and uniform-cost search, guided by a custom admissible heuristic.',
-    made: 'Python, A*, uniform-cost search',
-    sourceUrl: 'https://github.com/Wesleywu0407/aisearchreport',
-    note: 'A university project.',
-  },
-  {
-    slug: 'star-command',
-    title: 'Star Command',
-    line: 'A turn-based strategy game in Java, with an MVC architecture and a Swing interface.',
-    year: '2024',
-    lead: 'A turn-based strategy game written in Java, with an MVC architecture and a Swing interface.',
-    made: 'Java, Swing',
-    note: 'A university project. The repository is not public.',
-  },
 ]
 
 export const EXPERIENCE = [

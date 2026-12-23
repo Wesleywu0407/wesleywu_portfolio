@@ -10,7 +10,7 @@ export default function WorkPage() {
     <>
       <Band title="Work" breaks={BREAKS} tone={TONE.work} here="Work" />
       <div className="sheet">
-        <p className="lead">Ten projects, from games you play with your body to a dashboard for Australia’s electricity market.</p>
+        <p className="lead">Seven projects, from games you play with your body to a dashboard for Australia’s electricity market.</p>
         <Rows projects={PROJECTS} />
       </div>
     </>
