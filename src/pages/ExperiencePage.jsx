@@ -1,0 +1,70 @@
+import Band from '../components/Band.jsx'
+import Out from '../components/Out.jsx'
+import { EDUCATION, EXPERIENCE, RECOGNITION, SKILLS } from '../data.js'
+import knit from '../knit.js'
+import { TONE } from '../tones.js'
+
+const BREAKS = [['EXPERIENCE'], ['EXPERI', 'ENCE']]
+
+function Entries({ items }) {
+  return (
+    <ul className="jobs">
+      {items.map((e) => (
+        <li key={e.what}>
+          <p className="when">{e.when}</p>
+          <div>
+            <h3>{e.what}</h3>
+            <p>{e.where}</p>
+            {e.did && (
+              <div className="did">
+                {e.did.map((d) => (
+                  <p key={d}>{knit(d)}</p>
+                ))}
+                {e.link && <p><Out href={e.link.href}>{e.link.label}</Out></p>}
+              </div>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export default function ExperiencePage() {
+  return (
+    <>
+      <Band title="Experience" breaks={BREAKS} tone={TONE.experience} here="Experience" />
+      <div className="sheet">
+        <p className="lead">
+          Wesley (Mingjuan) Wu, software engineer in Brisbane. I am looking for a graduate or junior software engineering
+          role.
+        </p>
+        {[
+          ['Work', <Entries items={EXPERIENCE} />],
+          ['Awards and speaking', <Entries items={RECOGNITION} />],
+          ['Education', <Entries items={EDUCATION} />],
+          [
+            'Skills',
+            <ul className="jobs">
+              {SKILLS.map(([name, items]) => (
+                <li key={name}>
+                  <p className="when">{name}</p>
+                  <p>{items}</p>
+                </li>
+              ))}
+            </ul>,
+          ],
+        ].map(([name, body]) => (
+          <section className="part part--wide" key={name} aria-label={name}>
+            <h2>{name}</h2>
+            {body}
+          </section>
+        ))}
+        <nav className="after" aria-label="Keep going">
+          <a className="go" href="#/work">See all my work</a>
+          <a className="go" href="#contact">Write to me</a>
+        </nav>
+      </div>
+    </>
+  )
+}

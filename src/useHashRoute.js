@@ -9,9 +9,13 @@ import { useEffect, useState } from 'react'
 // native anchor scrolling.
 const PROJECT_ROUTE = /^#\/work\/([a-z0-9-]+)\/?$/i
 
+const PAGE_ROUTE = /^#\/(work|experience)\/?$/i
+
 export function parseHash(hash) {
-  const match = PROJECT_ROUTE.exec(hash || '')
-  return match ? { name: 'project', slug: match[1] } : { name: 'home' }
+  const project = PROJECT_ROUTE.exec(hash || '')
+  if (project) return { name: 'project', slug: project[1] }
+  const page = PAGE_ROUTE.exec(hash || '')
+  return page ? { name: page[1].toLowerCase() } : { name: 'home' }
 }
 
 export default function useHashRoute() {
