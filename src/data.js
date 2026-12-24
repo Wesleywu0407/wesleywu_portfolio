@@ -3,6 +3,9 @@
 
 export const EMAIL = 'wesleyclwuhoward@gmail.com'
 
+// In public/. Replace the file to update it; the name stays the same.
+export const RESUME = 'Wesley-Wu-Resume.pdf'
+
 export const SOCIALS = [
   { name: 'GitHub', url: 'https://github.com/Wesleywu0407' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/mingjuan-wu-1b9900308' },
@@ -91,19 +94,6 @@ export const PROJECTS = [
     ],
   },
   {
-    slug: 'corox',
-    title: 'COROX',
-    line: 'My series of AI short films, planned in Blender and made with Higgsfield and Kling.',
-    year: '2026',
-    lead: 'COROX is my series of AI short films. I plan every shot in Blender first, then make it with Higgsfield and Kling.',
-    made: 'Blender, Higgsfield AI, Kling',
-    liveUrl: 'https://corox.vercel.app',
-    liveLabel: 'Watch the films',
-    shots: [
-      { src: 'work/corox/00-star-keeper.mp4', poster: 'work/corox/00-star-keeper.webp', video: true, alt: 'A clip from The Star Keeper: a gecko in a space helmet reaches for a glowing star.', caption: 'From The Star Keeper' },
-    ],
-  },
-  {
     slug: 'hdre',
     title: 'HDRE',
     line: 'My R&D internship. I added features to a dashboard for Australian electricity market data, and redesigned its charts so dense data is easier to read.',
@@ -120,6 +110,19 @@ export const PROJECTS = [
     note: 'This is a private company project, so its code and data are not shown here.',
     shots: [
       { src: 'work/hdre/hdre-team.jpg', alt: 'A group of HDRE colleagues and interns standing together in front of the HDRE logo wall at the office.', caption: 'At the HDRE office' },
+    ],
+  },
+  {
+    slug: 'corox',
+    title: 'COROX',
+    line: 'My series of AI short films, planned in Blender and made with Higgsfield and Kling.',
+    year: '2026',
+    lead: 'COROX is my series of AI short films. I plan every shot in Blender first, then make it with Higgsfield and Kling.',
+    made: 'Blender, Higgsfield AI, Kling',
+    liveUrl: 'https://corox.vercel.app',
+    liveLabel: 'Watch the films',
+    shots: [
+      { src: 'work/corox/00-star-keeper.mp4', poster: 'work/corox/00-star-keeper.webp', video: true, alt: 'A clip from The Star Keeper: a gecko in a space helmet reaches for a glowing star.', caption: 'From The Star Keeper' },
     ],
   },
   {
@@ -210,5 +213,5 @@ export const EDUCATION = [
 export const SKILLS = [
   ['Languages', 'JavaScript, TypeScript, Python, SQL, Java'],
   ['Web and back end', 'React, Next.js, Node.js, REST APIs, WebSocket, PostgreSQL, SQLite, Git'],
-  ['Graphics, AI and data', 'Three.js, WebGL, Azure OpenAI, Streamlit, Plotly'],
+  ['Graphics, AI and data', 'Three.js, WebGL, MediaPipe, Azure OpenAI, Streamlit, Plotly'],
 ]

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { EMAIL, PROJECTS, SOCIALS } from '../data.js'
+import { EMAIL, PROJECTS, RESUME, SOCIALS } from '../data.js'
 import { COROX, FORMOSA, HERO, HI, VEILCORE, VELVET, WHY } from '../home.js'
 import knit from '../knit.js'
 import { TONES } from '../soft/homeScenes.js'
@@ -62,7 +62,11 @@ export default function Home() {
                   <li key={f}>{f}</li>
                 ))}
               </ul>
-              <Go link={HERO.link} main />
+              <div className="pair">
+                <Go link={HERO.link} main />
+                <Go link={{ label: 'Résumé', href: asset(RESUME), out: true }} />
+                <Go link={HERO.code} />
+              </div>
             </div>
           </section>
 

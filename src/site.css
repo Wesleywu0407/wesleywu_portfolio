@@ -105,7 +105,7 @@ p, li, dd { text-wrap: pretty; }
 .told > * + * { margin-top: 0.95em; }
 .words .main { margin-top: 1.25em; }
 .words .pair .main, .mail .main { margin-top: 0; }
-.told > .pair { margin-top: 1.25em; }
+:is(.told, .small) > .pair { margin-top: 1.25em; }
 .film-source, .round-source { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 /* What comes first in a list of facts is a size up. */
@@ -281,7 +281,7 @@ p, li, dd { text-wrap: pretty; }
 @media (max-height: 460px) {
   :root { --read: 15.5px; }
   .words .small ul { display: none; }
-  .words .small .main { margin-top: 0; }
+  .words .small .pair { margin-top: 0; }
   .proof strong, .words .won strong { font-size: 1.1em; }
   .words .won span:not(.sr-only) { display: none; }
   .words .main { min-height: 38px; margin-top: 0.8em; }

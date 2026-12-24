@@ -25,6 +25,7 @@ export default function useSoftHome(art) {
   const root = useRef(null)
   const goTo = useRef(() => {})
   const [flat, setFlat] = useState(false) // no WebGL: a plain page instead
+  const [losses, setLosses] = useState(0) // begin again once, then go plain
   // The clip plays by itself unless the visitor pauses it, or asked their
   // system for less motion.
   const [held, setHeld] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -45,9 +46,13 @@ export default function useSoftHome(art) {
     let off = false
     let layout = null
 
-    const stage = createStage(canvas, { still: media.matches, onFrame: (at) => dress(at) })
+    const stage =
+      losses < 2 &&
+      createStage(canvas, { still: media.matches, onFrame: (at) => dress(at), onLost: () => setLosses((n) => n + 1) })
     if (!stage) {
       canvas.remove()
+      for (const t of texts) t.removeAttribute('style')
+      delete el.dataset.at
       setFlat(true)
       goTo.current = (i) => texts[i]?.scrollIntoView()
       return undefined
@@ -290,7 +295,7 @@ export default function useSoftHome(art) {
       stage.destroy()
       canvas.remove()
     }
-  }, [art])
+  }, [art, losses])
 
   const toggleFilm = useCallback(() => {
     const film = root.current.querySelector('.film-source')

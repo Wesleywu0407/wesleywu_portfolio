@@ -5,6 +5,7 @@ export const HERO = {
   open: 'Open to graduate and junior roles',
   facts: ['AI Solution Architect at NUAXION', 'Master of IT student at UQ'],
   link: { label: 'See my work', href: '#/work' },
+  code: { label: 'GitHub', href: 'https://github.com/Wesleywu0407', out: true },
 }
 
 export const VEILCORE = {

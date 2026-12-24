@@ -1,8 +1,9 @@
 import Band from '../components/Band.jsx'
 import Out from '../components/Out.jsx'
-import { EDUCATION, EXPERIENCE, RECOGNITION, SKILLS } from '../data.js'
+import { EDUCATION, EXPERIENCE, RECOGNITION, RESUME, SKILLS } from '../data.js'
 import knit from '../knit.js'
 import { TONE } from '../tones.js'
+import { asset } from '../useHashRoute.js'
 
 const BREAKS = [['EXPERIENCE']]
 
@@ -38,6 +39,9 @@ export default function ExperiencePage() {
         <p className="lead">
           I am looking for a graduate or junior software engineering role.{' '}
           <span className="own">Wesley (Mingjuan) Wu, software engineer in Brisbane.</span>
+        </p>
+        <p className="pair">
+          <a className="go main" href={asset(RESUME)} download>Download my résumé (PDF)</a>
         </p>
         {[
           ['Work', <Entries items={EXPERIENCE} />],

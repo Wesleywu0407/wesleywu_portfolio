@@ -33,7 +33,9 @@ const ramp = (a, b, x) => {
 // a quick rise that goes a little too far and comes back
 const pop = (t) => (t >= 1 ? 1 : 1 - Math.exp(-6.2 * t) * Math.cos(9.4 * t) * (1 - t))
 
-export function createStage(canvas, { still = false, onFrame } = {}) {
+/* onLost: the graphics card took the picture away, or the worker failed, after
+ * a good start. The page then begins again, or carries on without it. */
+export function createStage(canvas, { still = false, onFrame, onLost } = {}) {
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' })
   if (!gl) return null
 
@@ -76,6 +78,14 @@ export function createStage(canvas, { still = false, onFrame } = {}) {
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4))
 
   const worker = new Worker(new URL('./field.worker.js', import.meta.url), { type: 'module' })
+  let ended = false
+  const lost = () => {
+    if (ended) return
+    ended = true
+    onLost?.()
+  }
+  canvas.addEventListener('webglcontextlost', lost)
+  worker.onerror = lost
   const waiting = new Map()
   let ticket = 0
   worker.onmessage = ({ data: { id, f } }) => {
@@ -445,6 +455,7 @@ export function createStage(canvas, { still = false, onFrame } = {}) {
       draw()
     },
     destroy() {
+      ended = true
       live = false
       cancelAnimationFrame(raf)
       worker.terminate()

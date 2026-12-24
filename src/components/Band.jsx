@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import Bar from './Bar.jsx'
 import fingers from '../soft/fingers.js'
 import { margin, modeOf } from '../soft/homeScenes.js'
@@ -11,6 +11,7 @@ import setPageColour from '../pageColour.js'
  * [['CLUB VELVET'], ['CLUB', 'VELVET']], the preferred way first. */
 export default function Band({ title, breaks, tone, here }) {
   const el = useRef(null)
+  const [losses, setLosses] = useState(0) // begin again once, then go plain
   const key = breaks.map((b) => b.join('/')).join('|')
 
   useLayoutEffect(() => {
@@ -18,7 +19,7 @@ export default function Band({ title, breaks, tone, here }) {
     const canvas = holder.appendChild(document.createElement('canvas'))
     const media = matchMedia('(prefers-reduced-motion: reduce)')
     setPageColour(tone.bg)
-    const stage = createStage(canvas, { still: media.matches })
+    const stage = losses < 2 && createStage(canvas, { still: media.matches, onLost: () => setLosses((n) => n + 1) })
     if (!stage) {
       el.current.classList.add('band--flat')
       canvas.remove()
@@ -79,7 +80,7 @@ export default function Band({ title, breaks, tone, here }) {
       canvas.remove()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, tone])
+  }, [key, tone, losses])
 
   return (
     <div className="band" ref={el} style={{ '--bg': tone.bg, '--fg': tone.ink }}>
