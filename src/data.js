@@ -8,7 +8,7 @@ export const RESUME = 'Wesley-Wu-Resume.pdf'
 
 export const SOCIALS = [
   { name: 'GitHub', url: 'https://github.com/Wesleywu0407' },
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/mingjuan-wu-1b9900308' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/wesley-wu-1b9900308' },
 ]
 
 export const PROFILE = { name: 'Wesley Wu', role: 'software engineer' }
@@ -47,6 +47,10 @@ export const PROJECTS = [
       'MITT, a baseball game with real-time gesture input, two-device multiplayer, English and Japanese menus, and optional AI analysis after each round.',
       'Live demonstrations: at the UQ Reality Labs Exhibition 2026, on a full LED wall at a NUAXION showcase, and at Global AI Nights with .NET Bootcamp, held at Microsoft Brisbane in November 2026, where I spoke for NUAXION.',
     ],
+    shots: [
+      { src: 'work/veilcore/reality-labs.webp', alt: 'Three people from the NUAXION team smiling. The one in the middle holds a trophy that reads 2026 UQRL Best Exhibition.', caption: 'With the NUAXION team at the UQ Reality Labs Exhibition 2026' },
+      { src: 'work/veilcore/talk.webp', alt: 'Wesley standing beside a NUAXION banner and a large screen, speaking to a seated audience.', caption: 'Speaking at Global AI Nights with .NET Bootcamp' },
+    ],
   },
   {
     slug: 'formosa-bauhaus',
@@ -71,6 +75,8 @@ export const PROJECTS = [
       { src: 'work/formosa-bauhaus/05-mobile.jpg', shape: 'tall', alt: 'The store front shown on a phone screen.', caption: 'On a phone' },
       { src: 'work/formosa-bauhaus/04-garden.jpg', alt: 'A courtyard inside the store with clothing racks along the walls and a tree in the centre.', caption: 'The garden inside the store' },
       { src: 'work/formosa-bauhaus/03-character-studio.jpg', alt: 'A character screen titled Meet Steven, showing a 3D character standing with arms out.', caption: 'The character studio' },
+      { src: 'work/formosa-bauhaus/award-team.webp', alt: 'Five of the team on stage in front of a blue screen, one of them holding the award certificate.', caption: 'Five of the six of us with the Smart Tech Award' },
+      { src: 'work/formosa-bauhaus/00-store-front.webp', alt: 'The front of the 3D store seen from the street, with two shop windows and a character walking towards the door.', caption: 'The store front' },
     ],
   },
   {
@@ -188,12 +194,14 @@ export const RECOGNITION = [
     what: 'Speaker, Global AI Nights with .NET Bootcamp',
     where: 'Held at Microsoft Brisbane',
     did: ['I presented Veilcore for NUAXION, with a live demo.'],
+    photo: { src: 'work/veilcore/talk.webp', w: 840, h: 630, alt: 'Wesley standing beside a NUAXION banner and a large screen, speaking to a seated audience.' },
   },
   {
     when: '2026',
     what: '2nd Place, Best Exhibition',
     where: 'UQ Reality Labs Exhibition 2026',
     did: ['For Veilcore, with the NUAXION team.'],
+    photo: { src: 'work/veilcore/reality-labs.webp', w: 1280, h: 960, alt: 'Wesley and two others from the NUAXION team smiling. The one in the middle holds a trophy that reads 2026 UQRL Best Exhibition.' },
   },
   {
     when: '2026',
@@ -201,6 +209,7 @@ export const RECOGNITION = [
     where: 'UQ Illuminate 2026',
     did: ['For Formosa Bauhaus, built by a team of six.'],
     link: { label: 'See UQ’s winners page', href: 'https://illuminate.uqcloud.net/winners' },
+    photo: { src: 'work/formosa-bauhaus/award-stage.webp', w: 1152, h: 864, alt: 'Wesley on stage holding the award certificate, under a screen that reads Congratulations to our Award Winners.' },
   },
 ]
 

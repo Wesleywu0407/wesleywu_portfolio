@@ -11,7 +11,7 @@ function Entries({ items }) {
   return (
     <ul className="jobs">
       {items.map((e) => (
-        <li key={e.what}>
+        <li key={e.what} className={e.photo && 'seen'}>
           <p className="when">{e.when}</p>
           <div>
             <h3>{e.what}</h3>
@@ -25,6 +25,9 @@ function Entries({ items }) {
               </div>
             )}
           </div>
+          {e.photo && (
+            <img src={asset(e.photo.src)} width={e.photo.w} height={e.photo.h} alt={e.photo.alt} loading="lazy" decoding="async" />
+          )}
         </li>
       ))}
     </ul>

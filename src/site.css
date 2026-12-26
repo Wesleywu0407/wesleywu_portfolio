@@ -187,6 +187,10 @@ p, li, dd { text-wrap: pretty; }
 
 .jobs li { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px var(--g); align-items: first baseline; }
 .jobs li > :last-child { grid-column: 2 / -1; }
+/* With a photo: the words, then the photo beside them. */
+.jobs .seen { align-items: start; }
+.jobs .seen > div { grid-column: 2; }
+.jobs .seen > img { grid-column: 3; width: 100%; height: auto; border-radius: clamp(14px, 1.4vw, 26px); background: #f1f1f3; }
 .jobs h3 { font-weight: 600; font-size: calc(var(--read) * 1.32); line-height: 1.2; letter-spacing: -0.018em; text-wrap: balance; }
 .did { margin-top: 0.6em; max-width: 40em; color: var(--quiet); }
 .did a { color: var(--ink); }
@@ -237,6 +241,8 @@ p, li, dd { text-wrap: pretty; }
   .part > :last-child, .shots figure, .shots .wide, .shots .tall { grid-column: 1; }
   .jobs li { grid-template-columns: 1fr; }
   .jobs li > :last-child { grid-column: 1; }
+  .jobs .seen > :is(div, img) { grid-column: 1; }
+  .jobs .seen > img { margin-top: 12px; }
   .steps ol { padding: 0; }
   .steps li, .steps li:first-child { padding: 16px 18px; }
   .steps li + li::before { left: 0; right: 0; top: -1px; bottom: auto; width: auto; height: 2px; }
